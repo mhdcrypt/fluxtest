@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo
+  namespace: podinfo
+  labels:
+    app.kubernetes.io/managed-by: gitops-deploy
+spec:
+  interval: 10m
+  url: https://stefanprodan.github.io/podinfo

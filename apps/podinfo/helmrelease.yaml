@@ -1,0 +1,31 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: podinfo
+  labels:
+    app.kubernetes.io/managed-by: gitops-deploy
+spec:
+  interval: 5m
+  releaseName: podinfo
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  chart:
+    spec:
+      chart: podinfo
+      version: 7.1.0
+      sourceRef:
+        kind: HelmRepository
+        name: podinfo
+        namespace: podinfo
+  values:
+    persistence:
+      enabled: false
+    service:
+      type: ClusterIP
+    replicaCount: 1
+    replicas: 1

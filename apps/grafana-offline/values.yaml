@@ -3,7 +3,7 @@
 # Edit it there, commit and push: Flux upgrades Grafana within ~1 minute.
 # Do not put secrets here (use admin.existingSecret with a Kubernetes Secret).
 
-replicas: 1
+replicas: 2
 
 resources:
   requests:

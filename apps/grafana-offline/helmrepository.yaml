@@ -1,0 +1,12 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: grafana-offline
+  namespace: grafana-offline
+  labels:
+    app.kubernetes.io/managed-by: gitops-deploy
+spec:
+  type: oci
+  interval: 10m
+  url: oci://registry.kube-system.svc.cluster.local/charts
+  insecure: true

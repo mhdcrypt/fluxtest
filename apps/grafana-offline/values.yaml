@@ -1,0 +1,35 @@
+# Grafana configuration (GitOps).
+# After deployment this file lives in GitHub at apps/grafana-offline/values.yaml.
+# Edit it there, commit and push: Flux upgrades Grafana within ~1 minute.
+# Do not put secrets here (use admin.existingSecret with a Kubernetes Secret).
+
+replicas: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+persistence:
+  enabled: false
+
+service:
+  type: ClusterIP
+  port: 80
+
+testFramework:
+  enabled: false
+
+initChownData:
+  enabled: false
+
+grafana.ini:
+  server:
+    root_url: http://localhost:3000
+  users:
+    default_theme: dark
+  auth.anonymous:
+    enabled: false
